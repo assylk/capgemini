@@ -1,0 +1,329 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>CASSE//SITE — Sticker Brick Breaker · Nuit de l'Info</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bowlby+One&family=Inter:wght@500;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="landing.css">
+</head>
+<body>
+  <!-- ================= MARQUEE ANNOUNCEMENT STRIP ================= -->
+  <div class="marquee-strip" aria-hidden="true">
+    <div class="marquee-track">
+      <span>DÉFI CASSE-SITE · NUIT DE L'INFO 2026 · CAPGEMINI · CASSEZ LES STICKERS, PAS VOTRE CLAVIER · 60 FPS · ZÉRO CORS ·&nbsp;</span>
+      <span>DÉFI CASSE-SITE · NUIT DE L'INFO 2026 · CAPGEMINI · CASSEZ LES STICKERS, PAS VOTRE CLAVIER · 60 FPS · ZÉRO CORS ·&nbsp;</span>
+    </div>
+  </div>
+
+  <!-- ================= CLEAN WEBSITE NAVBAR (NO GAME TELEMETRY) ================= -->
+  <header id="hudBar" class="hud-bar" role="banner">
+    <div class="hud-inner">
+      <div class="nav-left">
+        <a href="#band-hero" class="logo-mark" aria-label="Casse-site accueil">C</a>
+        <nav class="pill-nav" aria-label="Navigation du site">
+          <a href="#band-hero" class="nav-pill nav-link">Accueil</a>
+          <a href="#band-showcase" class="nav-pill nav-link">Stickers</a>
+          <a href="#band-lab" class="nav-pill nav-link">Nuit de l'Info</a>
+        </nav>
+      </div>
+
+      <div class="nav-right">
+        <span class="nav-pill">Défi Capgemini · UPPA</span>
+        <button id="btnStart" type="button" class="btn-cta">Jouer au Casse-briques</button>
+      </div>
+    </div>
+  </header>
+
+  <!-- ================= TOP-RIGHT HORIZONTAL IN-GAME HUD (HIDDEN UNTIL PLAYING) ================= -->
+  <div id="gameHud" class="game-hud" hidden aria-live="polite">
+    <div class="hud-pills">
+      <span class="hud-chip chip-sky"><span>SCORE</span><strong id="hudScore">0</strong></span>
+      <span class="hud-chip chip-sun"><span>COMBO</span><strong id="hudCombo">x1</strong></span>
+      <span class="hud-chip chip-lav"><span>BRIQUES</span><strong id="hudBricks">0 / 0</strong></span>
+      <span class="hud-chip chip-mint"><span>VIES</span><strong id="hudLives">♥♥♥</strong></span>
+      <div id="hudEffects" class="hud-effects" aria-label="Effets actifs"></div>
+    </div>
+    <span class="hud-sep" aria-hidden="true"></span>
+    <div class="hud-btns">
+      <button id="btnPause" type="button" class="btn-ghost">⏸</button>
+      <button id="btnReset" type="button" class="btn-ghost" title="Réparer (R)">↺</button>
+      <button id="btnMute" type="button" class="plus-btn" aria-pressed="false" title="Son">🔊</button>
+      <button id="btnQuit" type="button" class="btn-cta">Quitter</button>
+    </div>
+  </div>
+
+  <!-- ================= MAIN STICKER-BOOK LANDING PAGE ================= -->
+  <main id="arenaPage" class="collage-page">
+
+    <!-- BAND 1: SKY WASH (#dceeff) HERO -->
+    <section id="band-hero" class="band band-sky" aria-labelledby="hero-heading">
+      <!-- Full-bleed 3D-style grainy Electric Blue tubular ribbon -->
+      <svg class="ribbon ribbon-hero" viewBox="0 0 1440 420" preserveAspectRatio="none" aria-hidden="true">
+        <defs>
+          <filter id="grainFilter" x="0" y="0" width="100%" height="100%">
+            <feTurbulence type="fractalNoise" baseFrequency="0.75" numOctaves="2" stitchTiles="stitch" result="noise"/>
+            <feColorMatrix type="matrix" values="1 0 0 0 0  0 1 0 0 0  0 0 1 0 0  0 0 0 0.14 0" in="noise" result="softNoise"/>
+            <feComposite in="softNoise" in2="SourceGraphic" operator="atop"/>
+          </filter>
+        </defs>
+        <path d="M-80,295 C180,95 420,390 730,175 C1010,-20 1210,335 1520,130" fill="none" stroke="#000000" stroke-width="82" stroke-linecap="round"/>
+        <path d="M-80,295 C180,95 420,390 730,175 C1010,-20 1210,335 1520,130" fill="none" stroke="#4da2ff" stroke-width="76" stroke-linecap="round" filter="url(#grainFilter)"/>
+        <path d="M-80,278 C180,78 420,373 730,158 C1010,-37 1210,318 1520,113" fill="none" stroke="#dceeff" stroke-opacity="0.45" stroke-width="14" stroke-linecap="round"/>
+      </svg>
+
+      <div class="band-inner hero-inner">
+        <!-- Floating rotated sticker decorations (real destructible bricks!) -->
+        <div class="sticker sticker-ember rot-neg" data-brick-id="stk-rocket" data-brick-hp="1" data-brick-type="hazard">
+          <span class="stk-ico" aria-hidden="true">🚀</span>
+          <div class="stk-txt">
+            <strong>SURCHARGE</strong>
+            <span data-hp-text>1/1</span>
+          </div>
+        </div>
+
+        <div class="sticker sticker-sunburst rot-pos" data-brick-id="stk-coin" data-brick-hp="2" data-brick-type="armored">
+          <span class="stk-ico" aria-hidden="true">★</span>
+          <div class="stk-txt">
+            <strong>BLINDÉ 2 PV</strong>
+            <span data-hp-text>2/2</span>
+          </div>
+          <div class="hp-pips" aria-hidden="true"><span></span><span></span></div>
+        </div>
+
+        <div class="sticker sticker-mint rot-pos-sm" data-brick-id="stk-check" data-brick-hp="1" data-brick-type="bonus">
+          <span class="stk-ico" aria-hidden="true">✓</span>
+          <div class="stk-txt">
+            <strong>+BONUS</strong>
+            <span data-hp-text>1/1</span>
+          </div>
+        </div>
+
+        <div class="sticker sticker-lavender rot-neg-sm" data-brick-id="stk-tag" data-brick-hp="1" data-brick-type="standard">
+          <span class="stk-ico" aria-hidden="true">⚡</span>
+          <div class="stk-txt">
+            <strong>60 FPS</strong>
+            <span data-hp-text>1/1</span>
+          </div>
+        </div>
+
+        <!-- Sculptural Lateral Display Block -->
+        <div class="brick display-brick" data-brick-id="hero-title" data-brick-hp="3" data-brick-type="armored">
+          <div class="display-meta">
+            <span>BLOC TITRE · 3 PV</span>
+            <span data-hp-text>3/3</span>
+            <div class="hp-pips" aria-hidden="true"><span></span><span></span><span></span></div>
+          </div>
+          <h1 id="hero-heading" class="display-type">CASSE<br>SITE</h1>
+        </div>
+
+        <p class="tagline">
+          Une page collage en papier pastel où chaque sticker, carte et badge devient une brique à démolir au casse-briques.
+        </p>
+
+        <div class="hero-buttons">
+          <button type="button" class="brick btn-ghost" data-brick-id="hero-play" data-brick-hp="1" data-brick-type="bonus" data-action="start-game">
+            <span>▶ Démarrer le Casse-briques</span>
+            <span class="hp-chip" data-hp-text>1/1</span>
+          </button>
+          <a href="#band-showcase" class="brick btn-ghost" data-brick-id="hero-explore" data-brick-hp="1" data-brick-type="standard">
+            <span>Explorer les cibles ↓</span>
+            <span class="hp-chip" data-hp-text>1/1</span>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- BAND 2: PAPER WHITE (#ffffff) STICKER SHOWCASE -->
+    <section id="band-showcase" class="band band-white" aria-labelledby="showcase-heading">
+      <svg class="ribbon ribbon-mid" viewBox="0 0 1440 340" preserveAspectRatio="none" aria-hidden="true">
+        <path d="M-60,90 C280,290 580,20 920,210 C1180,350 1320,100 1510,175" fill="none" stroke="#000000" stroke-width="74" stroke-linecap="round"/>
+        <path d="M-60,90 C280,290 580,20 920,210 C1180,350 1320,100 1510,175" fill="none" stroke="#4da2ff" stroke-width="68" stroke-linecap="round"/>
+        <path d="M-60,76 C280,276 580,6 920,196 C1180,336 1320,86 1510,161" fill="none" stroke="#ffffff" stroke-opacity="0.45" stroke-width="12" stroke-linecap="round"/>
+      </svg>
+
+      <div class="band-inner">
+        <div class="section-banner">
+          <h2 id="showcase-heading" class="display-type display-sub">TOUT EST<br>CASSABLE</h2>
+          <p class="tagline-sm">Cassez les cartes ci-dessous : chaque couleur déclenche une réaction différente dans l'arène.</p>
+        </div>
+
+        <div class="collage-cluster">
+          <!-- Lavender card -->
+          <article class="brick scard scard-lavender" data-brick-id="card-hitbox" data-brick-hp="1" data-brick-type="standard">
+            <div class="scard-top">
+              <span class="pill-tag">STANDARD · 1 PV</span>
+              <span class="hp-chip" data-hp-text>1/1</span>
+            </div>
+            <h3>Réunion sans ordre du jour</h3>
+            <p>1h30 de visio qui aurait clairement pu être un message Slack de deux lignes. À pulvériser.</p>
+          </article>
+
+          <!-- Voltage Violet QR Download Card (DESIGN.md component) -->
+          <article class="brick qr-card" data-brick-id="card-qr" data-brick-hp="3" data-brick-type="armored">
+            <div class="qr-square" aria-hidden="true">
+              <svg viewBox="0 0 36 36" width="84" height="84">
+                <rect x="2" y="2" width="12" height="12" fill="none" stroke="#000" stroke-width="3"/>
+                <rect x="6" y="6" width="4" height="4" fill="#000"/>
+                <rect x="22" y="2" width="12" height="12" fill="none" stroke="#000" stroke-width="3"/>
+                <rect x="26" y="6" width="4" height="4" fill="#000"/>
+                <rect x="2" y="22" width="12" height="12" fill="none" stroke="#000" stroke-width="3"/>
+                <rect x="6" y="26" width="4" height="4" fill="#000"/>
+                <rect x="18" y="18" width="5" height="5" fill="#000"/>
+                <rect x="26" y="18" width="8" height="4" fill="#000"/>
+                <rect x="18" y="26" width="4" height="8" fill="#000"/>
+                <rect x="25" y="25" width="9" height="9" fill="#000"/>
+              </svg>
+            </div>
+            <div class="qr-info">
+              <span class="qr-label">DÉMO ARCADE · 3 PV</span>
+              <strong>CASSEZ CE BLOC</strong>
+              <div class="qr-hp">
+                <span data-hp-text>3/3</span>
+                <div class="hp-pips" aria-hidden="true"><span></span><span></span><span></span></div>
+              </div>
+            </div>
+          </article>
+
+          <!-- Mint Pop card -->
+          <article class="brick scard scard-mint" data-brick-id="card-bonus" data-brick-hp="1" data-brick-type="bonus">
+            <div class="scard-top">
+              <span class="pill-tag">STICKER BONUS · 1 PV</span>
+              <span class="hp-chip" data-hp-text>1/1</span>
+            </div>
+            <h3>Café chaud de 04h15</h3>
+            <p>Libère une Boule de Démolition, des Multi-Balles, une Raquette XL ou un Score x2.</p>
+          </article>
+
+          <!-- Ember hazard card -->
+          <article class="brick scard scard-ember" data-brick-id="card-hazard" data-brick-hp="1" data-brick-type="hazard">
+            <div class="scard-top">
+              <span class="pill-tag">EMBER · DANGER</span>
+              <span class="hp-chip" data-hp-text>1/1</span>
+            </div>
+            <h3>Push sur main à 17h59</h3>
+            <p>Alerte : déclenche une surcharge vitesse + « Clavier Cassé » (touches inversées 4s) !</p>
+          </article>
+
+          <!-- Paper White armored card -->
+          <article class="brick scard scard-white" data-brick-id="card-nuit" data-brick-hp="2" data-brick-type="armored">
+            <div class="scard-top">
+              <span class="pill-tag">TICKET JIRA · 2 PV</span>
+              <div class="meta-hp">
+                <span data-hp-text>2/2</span>
+                <div class="hp-pips" aria-hidden="true"><span></span><span></span></div>
+              </div>
+            </div>
+            <h3>« Petit fix rapide »</h3>
+            <p>Estimation : 5 minutes. Durée réelle : toute la Nuit de l'Info. Double blindage inclus.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- BAND 3: CONCRETE GRAY (#cccccc) ASYMMETRIC INTERLUDE + TOOLS -->
+    <section id="band-lab" class="band band-gray" aria-labelledby="lab-heading">
+      <svg class="ribbon ribbon-gray" viewBox="0 0 1440 280" preserveAspectRatio="none" aria-hidden="true">
+        <path d="M-40,40 C360,240 940,-40 1480,190" fill="none" stroke="#000000" stroke-width="68" stroke-linecap="round"/>
+        <path d="M-40,40 C360,240 940,-40 1480,190" fill="none" stroke="#4da2ff" stroke-width="62" stroke-linecap="round"/>
+        <path d="M-40,28 C360,228 940,-52 1480,178" fill="none" stroke="#ffffff" stroke-opacity="0.4" stroke-width="11" stroke-linecap="round"/>
+      </svg>
+
+      <div class="band-inner gray-inner">
+        <div class="asymmetric-stage">
+          <div class="sticker sticker-mint side-left" data-brick-id="stk-left-ok" data-brick-hp="1" data-brick-type="bonus">
+            <span class="stk-ico" aria-hidden="true">✓</span>
+            <div class="stk-txt">
+              <strong>ANTI-BLOCAGE</strong>
+              <span data-hp-text>1/1</span>
+            </div>
+          </div>
+
+          <h2 id="lab-heading" class="display-type display-gray">ON CASSE<br>QUOI ?</h2>
+
+          <div class="sticker sticker-violet side-right" data-brick-id="stk-right-wallet" data-brick-hp="2" data-brick-type="armored">
+            <span class="stk-ico" aria-hidden="true">◆</span>
+            <div class="stk-txt">
+              <strong>COMBO x12</strong>
+              <span data-hp-text>2/2</span>
+            </div>
+            <div class="hp-pips" aria-hidden="true"><span></span><span></span></div>
+          </div>
+        </div>
+
+        <!-- Pure destructible showcase tags (no config UI) -->
+        <div class="bottom-actions">
+          <div class="brick btn-ghost" data-brick-id="act-nuit" data-brick-hp="1" data-brick-type="bonus">
+            <span>Nuit de l'Info 2026</span>
+            <span class="hp-chip" data-hp-text>1/1</span>
+          </div>
+
+          <div class="brick btn-ghost" data-brick-id="act-sun" data-brick-hp="2" data-brick-type="armored">
+            <span>Sticker Blindé</span>
+            <span class="hp-chip" data-hp-text>2/2</span>
+          </div>
+
+          <div class="brick btn-ghost" data-brick-id="act-uppa" data-brick-hp="1" data-brick-type="standard">
+            <span>Défi Capgemini</span>
+            <span class="hp-chip" data-hp-text>1/1</span>
+          </div>
+        </div>
+
+        <footer class="collage-footer">
+          <span>Souris / Tactile ou ← → / A D · Espace Lancer / Pause · R Réparer · Échap Quitter</span>
+          <span>UPPA · Nuit de l'Info · Défi Capgemini</span>
+        </footer>
+      </div>
+    </section>
+  </main>
+
+  <!-- ================= OVERLAY CANVAS ================= -->
+  <canvas id="breakerCanvas" aria-hidden="true"></canvas>
+
+  <!-- ================= TOAST, STORY TWIST MODAL & LAUNCH HINT ================= -->
+  <div id="gameToast" class="game-toast" aria-live="polite"></div>
+
+  <div id="surpriseModal" class="surprise-modal" hidden role="dialog" aria-modal="true" aria-labelledby="surpriseTitle">
+    <div class="surprise-card">
+      <span class="pill-tag tag-ember">⚠ ALERTE SYSTÈME · BRÈCHE DÉTECTÉE</span>
+      <h2 id="surpriseTitle">LA BALLE NE SUFFIT PLUS !</h2>
+      <p>
+        Le pare-feu du site résiste aux rebonds… mais un Stickman vient de forcer l'armurerie secrète sous la page
+        (<strong>RPG, Railgun, Lance-flammes</strong>). Voulez-vous finir le travail à l'artillerie lourde ?
+      </p>
+      <div class="surprise-actions">
+        <a href="/shooter.html?autostart=self" class="btn-ember">💥 Prendre les armes !</a>
+        <button id="btnContinueBreaker" type="button" class="btn-ghost">Continuer au Casse-briques</button>
+      </div>
+    </div>
+  </div>
+
+  <div id="launchHint" class="launch-hint" hidden>
+    Souris ou ← → · Appuyez sur Espace ou cliquez pour lancer la balle
+  </div>
+
+  <!-- ================= VICTORY / GAME OVER BANNER ================= -->
+  <div id="endBanner" class="end-banner" hidden role="dialog" aria-modal="true" aria-labelledby="endTitle">
+    <div class="end-card">
+      <span id="endBadge" class="pill-tag">FIN DE PARTIE</span>
+      <h2 id="endTitle">VICTOIRE !</h2>
+      <p id="endSubtitle">Tous les stickers de la page ont été démolis.</p>
+      <div class="end-stats">
+        <div><span>Score final</span><strong id="endScore">0</strong></div>
+        <div><span>Meilleur score</span><strong id="endBest">0</strong></div>
+        <div><span>Combo max</span><strong id="endCombo">x1</strong></div>
+        <div><span>Stickers cassés</span><strong id="endBroken">0</strong></div>
+      </div>
+      <div class="end-actions">
+        <button id="btnBannerReplay" type="button" class="btn-cta">Rejouer / Réparer la page</button>
+        <a href="/shooter.html?autostart=self" class="btn-ember">💥 Tout raser aux armes</a>
+        <button id="btnBannerQuit" type="button" class="btn-ghost">Quitter le mode jeu</button>
+      </div>
+    </div>
+  </div>
+
+  <script type="module" src="brick-breaker.js"></script>
+</body>
+</html>

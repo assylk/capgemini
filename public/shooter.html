@@ -1,0 +1,142 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ACTE II — Protocole Chaos · CASSE//SITE</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bowlby+One&family=Inter:wght@500;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<!-- ============ MENU (SLUSH STICKER-BOOK DESIGN) ============ -->
+<div id="menu" class="screen">
+  <div class="marquee-strip" aria-hidden="true">
+    <div class="marquee-track">
+      <span>ACTE II : PROTOCOLE CHAOS · L'ARMURERIE DU STICKMAN EST OUVERTE · 7 ARMES + GRENADES · CREUSEZ SOUS LA PAGE ·&nbsp;</span>
+      <span>ACTE II : PROTOCOLE CHAOS · L'ARMURERIE DU STICKMAN EST OUVERTE · 7 ARMES + GRENADES · CREUSEZ SOUS LA PAGE ·&nbsp;</span>
+    </div>
+  </div>
+
+  <svg class="ribbon" viewBox="0 0 1440 360" preserveAspectRatio="none" aria-hidden="true">
+    <path d="M-60,250 C240,60 520,330 820,140 C1080,-20 1280,280 1500,100" fill="none" stroke="#000000" stroke-width="76" stroke-linecap="round"/>
+    <path d="M-60,250 C240,60 520,330 820,140 C1080,-20 1280,280 1500,100" fill="none" stroke="#4da2ff" stroke-width="70" stroke-linecap="round"/>
+    <path d="M-60,236 C240,46 520,316 820,126 C1080,-34 1280,266 1500,86" fill="none" stroke="#dceeff" stroke-opacity="0.45" stroke-width="12" stroke-linecap="round"/>
+  </svg>
+
+  <div class="menu-shell">
+    <div class="menu-topbar">
+      <a href="/" class="btn ghost">← Retour à l'Acte I (Casse-briques)</a>
+      <span class="pill-badge">ACTE II · L'ARMURERIE</span>
+    </div>
+
+    <div class="hero-stack">
+      <div class="sticker sticker-ember rot-l">🚀 7 ARMES</div>
+      <h1 class="logo">PROTOCOLE<br>CHAOS</h1>
+      <div class="sticker sticker-mint rot-r">✓ JETPACK ILLIMITÉ</div>
+    </div>
+
+    <p class="story-lead">
+      La balle du casse-briques n'a pas suffi ? Le Stickman prend le relais. Sautez sur les blocs de votre page et percez le papier pour révéler le monde caché dessous.
+    </p>
+
+    <div class="cta-wrap">
+      <button type="button" id="startSelfBtn" class="btn cta-main">DÉCLENCHER L'ACTE II SUR LA PAGE</button>
+    </div>
+
+    <div class="cards-row">
+      <section class="panel-card card-lavender">
+        <h2>MULTIJOUEUR <small>jusqu'à 6 joueurs</small></h2>
+        <div class="row">
+          <label>Pseudo <input id="nameInput" maxlength="16" placeholder="Joueur"></label>
+          <label>Objectif <select id="firstTo"><option>5</option><option selected>10</option><option>20</option><option>30</option></select> K.O.</label>
+        </div>
+        <div class="row">
+          <button class="btn cta-sm" id="createRoom">Ouvrir un salon</button>
+          <span class="muted">(sur notre landing page)</span>
+        </div>
+        <div class="row">
+          <input id="codeInput" maxlength="5" placeholder="CODE" class="code">
+          <button class="btn ghost" id="joinRoom">Rejoindre</button>
+        </div>
+        <div id="mpMsg" class="mp-msg"></div>
+      </section>
+
+      <section class="panel-card card-white">
+        <h2>CONTRÔLES DU STICKMAN</h2>
+        <table class="ctrl-table">
+          <tr><td><kbd>A</kbd><kbd>D</kbd> / <kbd>←</kbd><kbd>→</kbd></td><td>Courir</td></tr>
+          <tr><td><kbd>Espace</kbd> / <kbd>W</kbd></td><td>Sauter · double saut · maintenir = Jetpack</td></tr>
+          <tr><td><kbd>S</kbd></td><td>Descendre à travers les blocs</td></tr>
+          <tr><td>Souris</td><td>Viser · <b>Clic gauche</b> tirer · <b>Clic droit</b> grenade</td></tr>
+          <tr><td><kbd>1</kbd>–<kbd>7</kbd> / Molette</td><td>Changer d'arme</td></tr>
+          <tr><td><kbd>Tab</kbd> · <kbd>Échap</kbd></td><td>Score · Pause</td></tr>
+        </table>
+      </section>
+    </div>
+  </div>
+</div>
+
+<!-- ============ GAME ============ -->
+<div id="game" class="screen hidden">
+  <div id="stage">
+    <iframe id="site" sandbox="allow-same-origin" referrerpolicy="no-referrer" scrolling="no"></iframe>
+    <canvas id="fx"></canvas>
+  </div>
+
+  <div id="hud">
+    <div class="hud-tl">
+      <div class="bar"><div class="label">PV</div><div class="meter"><i id="hpFill"></i></div><div id="hpTxt" class="val">100%</div></div>
+      <div id="killsTxt" class="kills"></div>
+    </div>
+    <div class="hud-tc">
+      <div class="label">SITE DÉMOLI</div>
+      <div class="meter wide"><i id="destFill"></i></div>
+      <div id="destTxt" class="val">0%</div>
+      <div id="roomTxt" class="roomtxt"></div>
+    </div>
+    <div id="feed" class="hud-tr"></div>
+    <div id="weapons" class="hud-bc"></div>
+    <div id="center" class="center-msg"></div>
+    <div id="hints" class="hints">
+      <div class="hints-title">CONTRÔLES</div>
+      <div><kbd>A</kbd><kbd>D</kbd><span>Courir</span></div>
+      <div><kbd>ESPACE</kbd><span>Saut / Jetpack</span></div>
+      <div><kbd>S</kbd><span>Traverser</span></div>
+      <div><kbd>LMB</kbd><span>Tirer</span></div>
+      <div><kbd>RMB</kbd><span>Grenade</span></div>
+      <div><kbd>1-7</kbd><span>Arme</span></div>
+      <div><kbd>TAB</kbd><span>Score</span><kbd>ESC</kbd><span>Pause</span></div>
+    </div>
+  </div>
+
+  <div id="score" class="overlay hidden"><div class="box"><h2 id="scoreTitle">SCORE</h2><table id="scoreTable"></table></div></div>
+
+  <div id="pause" class="overlay hidden">
+    <div class="box">
+      <h2>PAUSE</h2>
+      <button class="btn cta-sm" id="resumeBtn">Reprendre</button>
+      <button class="btn ghost" id="reloadBtn">Réparer le site</button>
+      <button class="btn ghost" id="copyLinkBtn">Copier le lien d'invitation</button>
+      <a href="/" class="btn ghost">← Retour Acte I (Casse-briques)</a>
+      <button class="btn ghost" id="quitBtn">Menu Acte II</button>
+    </div>
+  </div>
+
+  <div id="over" class="overlay hidden">
+    <div class="box"><h2 id="overTitle">FIN DE PARTIE</h2><table id="overTable"></table>
+      <button class="btn cta-sm" id="againBtn">Rejouer</button>
+      <button class="btn ghost" id="overQuit">Menu Acte II</button>
+    </div>
+  </div>
+
+  <div id="loading" class="overlay">
+    <div class="box"><h2>CHARGEMENT DE L'ARÈNE</h2><p id="loadTxt">Préparation des cibles…</p><div class="spinner"></div></div>
+  </div>
+</div>
+
+<script src="game.js"></script>
+</body>
+</html>
